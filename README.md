@@ -1,4 +1,4 @@
-# Dollar Sense
+# Wealth Sense
 
 Simple, practical personal finance blog for a USA audience — budgeting, saving, debt payoff and beginner investing.
 
