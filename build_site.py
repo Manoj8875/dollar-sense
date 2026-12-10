@@ -22,6 +22,10 @@ footer{border-top:1px solid #ddd;margin-top:40px;padding-top:12px;color:#777;fon
 # AdSense verification snippet (added 2026-12-10, pub-9259862914768958)
 ADSENSE_SNIPPET = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9259862914768958" crossorigin="anonymous"></script>'
 
+# GoatCounter analytics (added 2026-12-10, free, privacy-friendly, no cookies)
+# Site code "wealthsense" — account must exist at wealthsense.goatcounter.com
+GOATCOUNTER_SNIPPET = '<script data-goatcounter="https://wealthsense.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+
 def inline(text):
     text = html.escape(text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
@@ -71,6 +75,7 @@ def page(title, body, extra_head=""):
 <title>{html.escape(title)} — Wealth Sense</title>
 <meta name="description" content="Simple, practical personal finance tips for everyday Americans.">
 {ADSENSE_SNIPPET}
+{GOATCOUNTER_SNIPPET}
 <style>{CSS}</style>
 {extra_head}
 </head>
@@ -115,6 +120,7 @@ index_html = page(
     f"<p>Simple, practical money tips for everyday Americans — budgeting, saving, debt payoff and beginner investing. No jargon, just what works.</p></header>\n"
     f"<h2>Free tools</h2>\n"
     f'<p><a href="tools/budget-planner.html"><strong>50/30/20 Budget Planner</strong></a> — split your take-home pay into Needs, Wants and Savings. Free, no sign-up, your numbers never leave your browser.</p>\n'
+    f'<p><a href="tools/debt-payoff-planner.html"><strong>Debt Payoff Planner</strong></a> — snowball vs avalanche, your debt-free date, total interest, and a month-by-month payoff schedule. Free, no sign-up, your numbers never leave your browser.</p>\n'
     f"<h2>All posts</h2>\n<ul class=\"post-list\">\n{items}\n</ul>\n"
     f"<footer><p>Wealth Sense — helping everyday Americans make sense of money. "
     f"Content is educational, not financial advice.</p></footer>",
