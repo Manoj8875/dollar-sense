@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt Payoff Planner — Wealth Sense</title>
+<meta name="description" content="Free debt payoff planner: snowball vs avalanche, your debt-free date, total interest, and a month-by-month payoff schedule. No sign-up, your numbers never leave this page.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9259862914768958" crossorigin="anonymous"></script>
+<style>
+body{font-family:Georgia,serif;max-width:680px;margin:0 auto;padding:24px 18px;color:#222;line-height:1.7;background:#fff}
+a{color:#0b5fff;text-decoration:none} a:hover{text-decoration:underline}
+header{border-bottom:3px solid #0b5fff;padding-bottom:12px;margin-bottom:24px}
+header h1{margin:0;font-size:32px;line-height:1.25} header p{margin:4px 0 0;color:#555}
+h1{font-size:28px;line-height:1.3} h2{font-size:22px;margin-top:32px}
+h3{font-size:19px;margin:22px 0 8px}
+.back{font-size:15px}
+.privacy{background:#f0f6ff;border:1px solid #bcd6ff;border-radius:8px;padding:10px 14px;font-size:15px;color:#234}
+.card{border:1px solid #ddd;border-radius:10px;padding:16px;margin:18px 0}
+label{font-weight:bold}
+input[type=number],input[type=text]{font-family:inherit;font-size:17px;padding:8px 10px;border:1px solid #bbb;border-radius:6px;width:100%;box-sizing:border-box}
+input[type=number]{text-align:right}
+.field label{font-size:15px;display:block;margin-bottom:4px}
+.debt-row{border:1px solid #e5e5e5;border-radius:8px;padding:12px;margin:12px 0;background:#fcfcfc}
+.debt-row .row-top{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.debt-row .field{flex:1;min-width:110px}
+.debt-row .field.name{flex:2;min-width:160px}
+.debt-row .field.apr{min-width:90px}
+.debt-row .remove-wrap{flex:none}
+.debt-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.debt-head strong{font-size:17px}
+button{font-family:inherit;font-size:16px;padding:9px 16px;border-radius:6px;border:1px solid #0b5fff;background:#0b5fff;color:#fff;cursor:pointer}
+button.secondary{background:#fff;color:#0b5fff}
+button.small{padding:5px 10px;font-size:14px}
+button:hover{opacity:.88}
+.add-btn{margin-top:6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.method{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.method label{display:flex;gap:8px;align-items:flex-start;border:1px solid #bbb;border-radius:8px;padding:10px 12px;cursor:pointer;flex:1;min-width:220px;font-weight:normal}
+.method label:has(input:checked){border-color:#0b5fff;background:#f0f6ff}
+.method input{margin-top:4px}
+.method b{display:block}
+.method span{font-size:14px;color:#555}
+.summary{background:#f8f9fa;border:1px solid #ddd;border-radius:10px;padding:16px;margin:18px 0;font-size:18px}
+.summary .big{font-size:22px}
+.summary .good{color:#2b8a3e;font-weight:bold}
+.summary .bad{color:#c92a2a;font-weight:bold}
+.stat-grid{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.stat{flex:1;min-width:140px;border:1px solid #e5e5e5;border-radius:8px;padding:10px 12px;background:#fff}
+.stat .k{font-size:14px;color:#555}
+.stat .v{font-size:21px;font-weight:bold}
+.warning{display:none;background:#fff4e0;border:1px solid #e8a838;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px;color:#7a5200}
+.warning.show{display:block}
+.order-list{list-style:none;padding:0;margin:8px 0}
+.order-list li{padding:8px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.order-list li:last-child{border-bottom:none}
+.schedule-wrap{max-height:340px;overflow:auto;border:1px solid #ddd;border-radius:8px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid #eee;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{position:sticky;top:0;background:#f8f9fa}
+.tips{background:#f8f9fa;border-left:4px solid #0b5fff;padding:12px 16px;margin:18px 0}
+.tips li{margin-bottom:8px}
+footer{border-top:1px solid #ddd;margin-top:40px;padding-top:12px;color:#777;font-size:14px}
+.copied{color:#2b8a3e;font-size:15px;margin-left:8px}
+@media (max-width:520px){
+  header h1{font-size:26px}
+  th,td{padding:6px 7px;font-size:14px}
+}
+@media print{
+  .actions,.add-btn,.debt-row .remove-wrap,.back,.privacy{display:none}
+  body{max-width:100%}
+  input{border:none;padding:2px 0}
+  .schedule-wrap{max-height:none;overflow:visible}
+}
+</style>
+</head>
+<body>
+<p class="back"><a href="../index.html">&larr; Wealth Sense home</a></p>
+<header>
+  <h1>Debt Payoff Planner</h1>
+  <p>See your debt-free date, how much interest you will pay, and the exact order to attack each debt — snowball or avalanche.</p>
+</header>
+
+<p class="privacy"><strong>Private by design:</strong> everything is calculated right here in your browser. Your numbers are never sent anywhere, no account, no sign-up.</p>
+
+<div class="card">
+  <h2 style="margin-top:0">Your debts</h2>
+  <p style="font-size:15px;color:#555;margin-top:0">Enter each debt's current balance, its APR, and the minimum payment. Add as many as you have.</p>
+  <div id="debts"></div>
+  <button type="button" class="small secondary add-btn" id="add-debt">+ Add a debt</button>
+
+  <h3>Extra payment</h3>
+  <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+    <div class="field" style="flex:1;min-width:180px">
+      <label for="extra">Extra to pay each month (on top of minimums)</label>
+      <input type="number" id="extra" min="0" max="1000000" step="1" value="200">
+    </div>
+  </div>
+  <p id="monthly-total" style="font-size:15px;color:#555"></p>
+
+  <h3>Payoff method</h3>
+  <div class="method" role="radiogroup" aria-label="Payoff method">
+    <label>
+      <input type="radio" name="method" id="method-snowball" value="snowball" checked>
+      <span><b>Snowball — smallest balance first</b><span>Quick wins first. Paying off a small debt fast keeps you motivated.</span></span>
+    </label>
+    <label>
+      <input type="radio" name="method" id="method-avalanche" value="avalanche">
+      <span><b>Avalanche — highest APR first</b><span>Attack the most expensive debt first. Usually the cheapest in total interest.</span></span>
+    </label>
+  </div>
+</div>
+
+<div class="warning" id="warn" role="alert"></div>
+
+<div class="summary" id="results">
+  <div class="big">Debt-free by: <span id="result-date" class="good">—</span></div>
+  <div class="stat-grid">
+    <div class="stat"><div class="k">Time to payoff</div><div class="v" id="result-months">—</div></div>
+    <div class="stat"><div class="k">Total interest paid</div><div class="v" id="result-interest">—</div></div>
+    <div class="stat"><div class="k">Total paid overall</div><div class="v" id="result-total">—</div></div>
+  </div>
+  <div id="result-compare" style="font-size:16px"></div>
+  <h3 style="margin-bottom:4px">Payoff order</h3>
+  <ol class="order-list" id="order-list"></ol>
+  <h3 style="margin-bottom:4px">Month-by-month schedule</h3>
+  <div class="schedule-wrap">
+    <table>
+      <thead><tr><th>Month</th><th>Payment</th><th>Interest</th><th>To principal</th><th>Balance left</th></tr></thead>
+      <tbody id="schedule-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="actions">
+  <button id="copy-plan" type="button">Copy my plan</button>
+  <button id="print-plan" type="button" class="secondary">Print</button>
+  <button id="reset-plan" type="button" class="secondary">Reset to defaults</button>
+  <span class="copied" id="copied-msg" aria-live="polite"></span>
+</div>
+
+<div class="tips">
+  <h2 style="margin-top:0">Pay it off faster — three moves that work.</h2>
+  <ul>
+    <li><strong>Roll every freed payment forward.</strong> When one debt is gone, its old minimum goes straight to the next debt. That is where most of the savings come from — not the extra money alone.</li>
+    <li><strong>Even $25 extra helps.</strong> On a high-APR card, a small extra payment every month cuts months off the end, where the interest is heaviest.</li>
+    <li><strong>Stop adding new charges.</strong> A payoff plan only works if the balances stop growing. Put the card away until it hits zero.</li>
+    <li><strong>Minimums alone are a trap.</strong> Paying only the minimum on a 22% card can take decades. Check the comparison above — that is the real cost of "just the minimum".</li>
+  </ul>
+  <p>Want the full walkthrough? Read <a href="../post-05.html">How to Pay Off Credit Card Debt Fast: Snowball vs Avalanche</a> and <a href="../post-09.html">How Your Credit Score Works and How to Raise It Fast</a>.</p>
+</div>
+
+<footer>
+  <p>Wealth Sense — simple, practical money tips. This planner is educational, not financial advice. Your numbers stay on this page.</p>
+  <p><a href="../index.html">&larr; Back to all posts</a></p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var MAX_VAL = 1000000;
+  var MAX_MONTHS = 600; // 50 years — beyond this, call it "never"
+
+  var DEFAULTS = [
+    {name:"Credit Card", balance:5000, apr:22.99, min:150},
+    {name:"Personal Loan", balance:3000, apr:9.5, min:100}
+  ];
+  var DEFAULT_EXTRA = 200;
+
+  var state = {
+    debts: JSON.parse(JSON.stringify(DEFAULTS)),
+    extra: DEFAULT_EXTRA,
+    method: "snowball"
+  };
+
+  function money(n){
+    n = Math.round(n);
+    return (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US");
+  }
+  function round2(n){ return Math.round(n * 100) / 100; }
+  function clampNum(v, min, max, fallback){
+    v = parseFloat(v);
+    if (isNaN(v)) return fallback;
+    if (v < min) return min;
+    if (v > max) return max;
+    return v;
+  }
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  // --- Core simulation -------------------------------------------------
+  // debts: [{name, balance, apr, min}]; extra: monthly extra; method:
+  // "snowball" (smallest balance first) or "avalanche" (highest APR first).
+  // rollover: when true, a paid-off debt's minimum rolls into the extra pool.
+  // Returns {months, totalInterest, totalPaid, payoffOrder:[{name, month}],
+  //          schedule:[{month, payment, interest, principal, remaining}],
+  //          impossible:boolean}
+  function simulate(debts, extra, method, rollover){
+    var n = debts.length;
+    var order = debts.map(function(d, i){ return i; });
+    if (method === "avalanche"){
+      order.sort(function(a, b){
+        return debts[b].apr - debts[a].apr || debts[a].balance - debts[b].balance;
+      });
+    } else {
+      order.sort(function(a, b){
+        return debts[a].balance - debts[b].balance || debts[b].apr - debts[a].apr;
+      });
+    }
+    var bal = debts.map(function(d){ return round2(d.balance); });
+    var active = debts.map(function(){ return true; });
+    var totalInterest = 0, totalPaid = 0;
+    var schedule = [], payoffOrder = [];
+    var freedMin = 0; // minimums of debts paid off in earlier months
+    var month = 0, impossible = false;
+    var startTotal = bal.reduce(function(s, v){ return s + v; }, 0);
+    if (startTotal <= 0) return {months:0, totalInterest:0, totalPaid:0, payoffOrder:[], schedule:[], impossible:false};
+
+    while (month < MAX_MONTHS){
+      var monthStart = bal.reduce(function(s, v){ return s + v; }, 0);
+      if (monthStart <= 0.005) break;
+      month++;
+      // 1. Interest accrues on every open debt.
+      var monthInterest = 0;
+      for (var i = 0; i < n; i++){
+        if (!active[i]) continue;
+        var intr = round2(bal[i] * debts[i].apr / 100 / 12);
+        bal[i] = round2(bal[i] + intr);
+        monthInterest = round2(monthInterest + intr);
+      }
+      totalInterest = round2(totalInterest + monthInterest);
+      // 2. Minimum payment on every open debt.
+      var monthPayment = 0;
+      for (var j = 0; j < n; j++){
+        if (!active[j]) continue;
+        var pay = Math.min(debts[j].min, bal[j]);
+        pay = round2(pay);
+        bal[j] = round2(bal[j] - pay);
+        monthPayment = round2(monthPayment + pay);
+        if (bal[j] <= 0.005){
+          bal[j] = 0; active[j] = false;
+          payoffOrder.push({name: debts[j].name, month: month, idx: j});
+        }
+      }
+      // 3. Extra (plus freed minimums, if rolling) to the first open
+      //    debt in payoff order; overflow flows to the next one.
+      var pool = round2(extra + (rollover ? freedMin : 0));
+      for (var k = 0; k < order.length && pool > 0.005; k++){
+        var idx = order[k];
+        if (!active[idx]) continue;
+        var p = Math.min(pool, bal[idx]);
+        p = round2(p);
+        bal[idx] = round2(bal[idx] - p);
+        pool = round2(pool - p);
+        monthPayment = round2(monthPayment + p);
+        if (bal[idx] <= 0.005){
+          bal[idx] = 0; active[idx] = false;
+          payoffOrder.push({name: debts[idx].name, month: month, idx: idx});
+        }
+      }
+      totalPaid = round2(totalPaid + monthPayment);
+      var monthEnd = bal.reduce(function(s, v){ return s + v; }, 0);
+      schedule.push({
+        month: month,
+        payment: monthPayment,
+        interest: monthInterest,
+        principal: round2(monthPayment - monthInterest),
+        remaining: round2(Math.max(0, monthEnd))
+      });
+      // 4. If the balance did not shrink this month, the minimums do not
+      //    even cover the interest — this plan can never pay the debt off.
+      if (monthEnd >= monthStart - 0.005 && monthEnd > 0.005){
+        impossible = true;
+        break;
+      }
+      // Freed minimums join the extra pool from next month on.
+      freedMin = 0;
+      for (var m = 0; m < n; m++){
+        if (!active[m]) freedMin = round2(freedMin + debts[m].min);
+      }
+    }
+    if (month >= MAX_MONTHS && bal.reduce(function(s, v){ return s + v; }, 0) > 0.005){
+      impossible = true;
+    }
+    return {
+      months: month,
+      totalInterest: totalInterest,
+      totalPaid: totalPaid,
+      payoffOrder: payoffOrder,
+      schedule: schedule,
+      impossible: impossible
+    };
+  }
+
+  function monthsLabel(m){
+    if (m <= 0) return "0 months";
+    var y = Math.floor(m / 12), r = m % 12;
+    if (y === 0) return m + (m === 1 ? " month" : " months");
+    if (r === 0) return y + (y === 1 ? " year" : " years");
+    return y + (y === 1 ? " year " : " years ") + r + (r === 1 ? " month" : " months");
+  }
+  function debtFreeDate(months){
+    var d = new Date();
+    d.setMonth(d.getMonth() + months);
+    return d.toLocaleString("en-US", {month:"long", year:"numeric"});
+  }
+
+  // Rebuilds only the payoff-order list (used by render() and by the
+  // name-typing handler, so a rename shows up without re-rendering the
+  // inputs and losing focus). Matches payoff months by debt index, so
+  // two debts with the same name still get their own month.
+  function renderOrder(plan){
+    var order = state.debts.map(function(d, i){ return i; });
+    if (state.method === "avalanche"){
+      order.sort(function(a, b){
+        return state.debts[b].apr - state.debts[a].apr || state.debts[a].balance - state.debts[b].balance;
+      });
+    } else {
+      order.sort(function(a, b){
+        return state.debts[a].balance - state.debts[b].balance || state.debts[b].apr - state.debts[a].apr;
+      });
+    }
+    var ol = $("order-list");
+    ol.innerHTML = "";
+    order.forEach(function(idx, pos){
+      var d = state.debts[idx];
+      var hit = null;
+      plan.payoffOrder.forEach(function(p){ if (p.idx === idx && hit === null) hit = p.month; });
+      var li = document.createElement("li");
+      li.innerHTML = "<span><strong>" + (pos + 1) + ". " + esc(d.name) + "</strong> — " + money(d.balance) +
+        " at " + d.apr + "% APR</span><span>" + (hit ? "paid off in month " + hit : "—") + "</span>";
+      ol.appendChild(li);
+    });
+  }
+
+  function render(){
+    var wrap = $("debts");
+    wrap.innerHTML = "";
+    state.debts.forEach(function(d, i){
+      var row = document.createElement("div");
+      row.className = "debt-row";
+      row.setAttribute("data-debt", i);
+      row.innerHTML =
+        '<div class="debt-head"><strong>Debt ' + (i + 1) + '</strong>' +
+        '<span class="remove-wrap"><button type="button" class="small secondary remove-debt" data-idx="' + i + '" aria-label="Remove debt ' + esc(d.name) + '">✕ Remove</button></span></div>' +
+        '<div class="row-top">' +
+        '<div class="field name"><label>Name</label><input type="text" class="d-name" value="' + esc(d.name) + '" data-idx="' + i + '" aria-label="Debt name"></div>' +
+        '<div class="field"><label>Balance ($)</label><input type="number" class="d-balance" min="0" max="1000000" step="1" value="' + Math.round(d.balance) + '" data-idx="' + i + '" aria-label="Balance"></div>' +
+        '<div class="field apr"><label>APR (%)</label><input type="number" class="d-apr" min="0" max="100" step="0.01" value="' + d.apr + '" data-idx="' + i + '" aria-label="APR percent"></div>' +
+        '<div class="field"><label>Min. payment ($/mo)</label><input type="number" class="d-min" min="0" max="1000000" step="1" value="' + Math.round(d.min) + '" data-idx="' + i + '" aria-label="Minimum monthly payment"></div>' +
+        '</div>';
+      wrap.appendChild(row);
+    });
+
+    var totalMin = state.debts.reduce(function(s, d){ return s + d.min; }, 0);
+    $("monthly-total").textContent = "You will pay " + money(totalMin + state.extra) +
+      " every month in total (" + money(totalMin) + " in minimums + " + money(state.extra) + " extra).";
+
+    var warn = $("warn");
+    var totalBalance = state.debts.reduce(function(s, d){ return s + d.balance; }, 0);
+    var plan = simulate(state.debts, state.extra, state.method, true);
+    var baseline = simulate(state.debts, 0, state.method, false);
+
+    if (state.debts.length === 0){
+      warn.textContent = "Add at least one debt to see your payoff plan.";
+      warn.classList.add("show");
+      $("result-date").textContent = "—";
+      $("result-months").textContent = "—";
+      $("result-interest").textContent = "—";
+      $("result-total").textContent = "—";
+      $("result-compare").textContent = "";
+      $("order-list").innerHTML = "";
+      $("schedule-body").innerHTML = "";
+      return;
+    }
+    if (totalBalance <= 0){
+      warn.classList.remove("show");
+      $("result-date").textContent = "You are already debt-free!";
+      $("result-months").textContent = "0 months";
+      $("result-interest").textContent = "$0";
+      $("result-total").textContent = "$0";
+      $("result-compare").textContent = "Nothing left to pay off. Nice work.";
+      $("order-list").innerHTML = "";
+      $("schedule-body").innerHTML = "";
+      return;
+    }
+
+    if (plan.impossible){
+      warn.textContent = "With these payments, the balance never goes down — the minimums do not even cover the monthly interest, so the debt grows instead of shrinking. Raise the extra payment (or the minimums) until the balance starts falling.";
+      warn.classList.add("show");
+      $("result-date").textContent = "Never at this pace";
+      $("result-date").className = "bad";
+      $("result-months").textContent = "—";
+      $("result-interest").textContent = "—";
+      $("result-total").textContent = "—";
+      $("result-compare").textContent = "";
+      $("order-list").innerHTML = "";
+      var sb = $("schedule-body");
+      sb.innerHTML = "";
+      plan.schedule.forEach(function(r){
+        sb.innerHTML += "<tr><td>" + r.month + "</td><td>" + money(r.payment) + "</td><td>" + money(r.interest) + "</td><td>" + money(r.principal) + "</td><td>" + money(r.remaining) + "</td></tr>";
+      });
+      return;
+    }
+    warn.classList.remove("show");
+
+    $("result-date").textContent = debtFreeDate(plan.months);
+    $("result-date").className = "good";
+    $("result-months").textContent = monthsLabel(plan.months);
+    $("result-interest").textContent = money(plan.totalInterest);
+    $("result-total").textContent = money(plan.totalPaid);
+
+    if (baseline.impossible){
+      $("result-compare").innerHTML = "Paying only the minimums would <strong>never</strong> pay this off — the balance would keep growing. This plan saves you from that trap entirely.";
+    } else {
+      var savedInterest = Math.max(0, Math.round(baseline.totalInterest - plan.totalInterest));
+      var savedMonths = Math.max(0, baseline.months - plan.months);
+      $("result-compare").innerHTML = "vs paying only the minimums (" + money(baseline.totalInterest) +
+        " interest over " + monthsLabel(baseline.months) + "): this plan saves you <strong class=\"good\">" +
+        money(savedInterest) + " in interest</strong> and <strong class=\"good\">" + monthsLabel(savedMonths) +
+        "</strong> of payments.";
+    }
+
+    // Payoff order (planned attack order, with the actual payoff month).
+    renderOrder(plan);
+
+    var tbody = $("schedule-body");
+    tbody.innerHTML = "";
+    plan.schedule.forEach(function(r){
+      tbody.innerHTML += "<tr><td>" + r.month + "</td><td>" + money(r.payment) + "</td><td>" + money(r.interest) + "</td><td>" + money(r.principal) + "</td><td>" + money(r.remaining) + "</td></tr>";
+    });
+  }
+
+  function resetAll(){
+    state.debts = JSON.parse(JSON.stringify(DEFAULTS));
+    state.extra = DEFAULT_EXTRA;
+    state.method = "snowball";
+    $("extra").value = DEFAULT_EXTRA;
+    $("method-snowball").checked = true;
+    $("copied-msg").textContent = "";
+    render();
+  }
+
+  function planText(){
+    var lines = [];
+    var totalMin = state.debts.reduce(function(s, d){ return s + d.min; }, 0);
+    lines.push("My Debt Payoff Plan — Wealth Sense");
+    lines.push("Method: " + (state.method === "snowball" ? "Snowball (smallest balance first)" : "Avalanche (highest APR first)"));
+    lines.push("Extra payment: " + money(state.extra) + "/month (total " + money(totalMin + state.extra) + "/month)");
+    lines.push("");
+    state.debts.forEach(function(d){
+      lines.push("- " + d.name + ": " + money(d.balance) + " at " + d.apr + "% APR, min " + money(d.min) + "/mo");
+    });
+    var plan = simulate(state.debts, state.extra, state.method, true);
+    lines.push("");
+    if (plan.impossible){
+      lines.push("At this pace the debt never gets paid off — minimums do not cover the interest.");
+    } else {
+      lines.push("Debt-free by: " + debtFreeDate(plan.months) + " (" + monthsLabel(plan.months) + ")");
+      lines.push("Total interest: " + money(plan.totalInterest));
+      lines.push("Total paid: " + money(plan.totalPaid));
+    }
+    lines.push("Made with Wealth Sense — https://manoj8875.github.io/dollar-sense/tools/debt-payoff-planner.html");
+    return lines.join("\n");
+  }
+
+  // Events (delegated where the DOM is re-rendered)
+  $("debts").addEventListener("input", function(e){
+    var t = e.target;
+    var idx = parseInt(t.getAttribute("data-idx"), 10);
+    if (isNaN(idx) || !state.debts[idx]) return;
+    if (t.classList.contains("d-name")){
+      state.debts[idx].name = t.value;
+      // Rename shows up in the payoff order at once, without a full
+      // re-render (which would drop the typing focus).
+      var tb = state.debts.reduce(function(s, d){ return s + d.balance; }, 0);
+      if (state.debts.length && tb > 0){
+        var p = simulate(state.debts, state.extra, state.method, true);
+        if (!p.impossible) renderOrder(p);
+      }
+    }
+    else if (t.classList.contains("d-balance")){ state.debts[idx].balance = clampNum(t.value, 0, MAX_VAL, state.debts[idx].balance); render(); }
+    else if (t.classList.contains("d-apr")){ state.debts[idx].apr = clampNum(t.value, 0, 100, state.debts[idx].apr); render(); }
+    else if (t.classList.contains("d-min")){ state.debts[idx].min = clampNum(t.value, 0, MAX_VAL, state.debts[idx].min); render(); }
+  });
+  $("debts").addEventListener("click", function(e){
+    var t = e.target;
+    if (t.classList.contains("remove-debt")){
+      var idx = parseInt(t.getAttribute("data-idx"), 10);
+      if (!isNaN(idx)){ state.debts.splice(idx, 1); render(); }
+    }
+  });
+  $("debts").addEventListener("change", function(e){
+    // Re-sync input values with clamped state after editing.
+    if (e.target.classList.contains("d-balance") || e.target.classList.contains("d-apr") || e.target.classList.contains("d-min")){
+      render();
+    }
+  });
+  $("add-debt").addEventListener("click", function(){
+    if (state.debts.length >= 10) return;
+    state.debts.push({name:"New debt", balance:1000, apr:15, min:25});
+    render();
+  });
+  $("extra").addEventListener("input", function(){
+    state.extra = clampNum(this.value, 0, MAX_VAL, state.extra);
+    render();
+  });
+  $("extra").addEventListener("change", function(){ this.value = state.extra; });
+  document.querySelectorAll('input[name="method"]').forEach(function(r){
+    r.addEventListener("change", function(){
+      state.method = document.querySelector('input[name="method"]:checked').value;
+      render();
+    });
+  });
+
+  $("copy-plan").addEventListener("click", function(){
+    var text = planText();
+    function done(){ $("copied-msg").textContent = "Copied! Paste it anywhere."; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+  }
+  $("print-plan").addEventListener("click", function(){ window.print(); });
+  $("reset-plan").addEventListener("click", resetAll);
+
+  render();
+})();
+</script>
+</body>
+</html>
