@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50/30/20 Budget Planner — Wealth Sense</title>
+<meta name="description" content="Free 50/30/20 budget planner: split your take-home pay into needs, wants and savings. No sign-up, your numbers never leave this page.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9259862914768958" crossorigin="anonymous"></script>
+<style>
+body{font-family:Georgia,serif;max-width:680px;margin:0 auto;padding:24px 18px;color:#222;line-height:1.7;background:#fff}
+a{color:#0b5fff;text-decoration:none} a:hover{text-decoration:underline}
+header{border-bottom:3px solid #0b5fff;padding-bottom:12px;margin-bottom:24px}
+header h1{margin:0;font-size:32px;line-height:1.25} header p{margin:4px 0 0;color:#555}
+h1{font-size:28px;line-height:1.3} h2{font-size:22px;margin-top:32px}
+h3{font-size:19px;margin:22px 0 8px}
+.back{font-size:15px}
+.privacy{background:#f0f6ff;border:1px solid #bcd6ff;border-radius:8px;padding:10px 14px;font-size:15px;color:#234}
+.card{border:1px solid #ddd;border-radius:10px;padding:16px;margin:18px 0}
+label{font-weight:bold}
+input[type=number],input[type=text]{font-family:inherit;font-size:17px;padding:8px 10px;border:1px solid #bbb;border-radius:6px;width:100%;box-sizing:border-box}
+input[type=number]{text-align:right}
+.salary-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.salary-row .field{flex:1;min-width:180px}
+.pct-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pct-row .field{flex:1;min-width:100px}
+.pct-row label{font-size:15px}
+.warning{display:none;background:#fff4e0;border:1px solid #e8a838;border-radius:8px;padding:10px 14px;margin-top:12px;font-size:15px;color:#7a5200}
+.warning.show{display:block}
+.bar{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:14px 0 6px;border:1px solid #ccc}
+.bar div{height:100%}
+.bar-needs{background:#0b5fff}.bar-wants{background:#37b24d}.bar-savings{background:#f59f00}
+.bar-legend{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:#555;gap:8px}
+.bar-legend b{color:#222}
+.bucket{border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:16px 0}
+.bucket h3{margin:0 0 4px}
+.bucket .sub{font-size:15px;color:#555;margin:0 0 10px}
+.cat-row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.cat-row input[type=text]{flex:1}
+.cat-row input[type=number]{width:130px;flex:none}
+.cat-row button{flex:none}
+.bucket-total{display:flex;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #eee;padding-top:10px;margin-top:10px;font-size:16px}
+.bucket-total .over{color:#c92a2a;font-weight:bold}
+.bucket-total .under{color:#2b8a3e;font-weight:bold}
+button{font-family:inherit;font-size:16px;padding:9px 16px;border-radius:6px;border:1px solid #0b5fff;background:#0b5fff;color:#fff;cursor:pointer}
+button.secondary{background:#fff;color:#0b5fff}
+button.small{padding:5px 10px;font-size:14px}
+button:hover{opacity:.88}
+.add-btn{margin-top:6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.summary{background:#f8f9fa;border:1px solid #ddd;border-radius:10px;padding:16px;margin:18px 0;font-size:18px}
+.summary .big{font-size:22px}
+.summary .leftover-ok{color:#2b8a3e;font-weight:bold}
+.summary .leftover-neg{color:#c92a2a;font-weight:bold}
+.tips{background:#f8f9fa;border-left:4px solid #0b5fff;padding:12px 16px;margin:18px 0}
+.tips li{margin-bottom:8px}
+footer{border-top:1px solid #ddd;margin-top:40px;padding-top:12px;color:#777;font-size:14px}
+.copied{color:#2b8a3e;font-size:15px;margin-left:8px}
+@media (max-width:520px){
+  header h1{font-size:26px}
+  .cat-row input[type=text]{font-size:16px}
+  .cat-row input[type=number]{width:96px;font-size:16px}
+}
+@media print{
+  .actions,.add-btn,.cat-row button,.back,.privacy{display:none}
+  body{max-width:100%}
+  input{border:none;padding:2px 0}
+}
+</style>
+</head>
+<body>
+<p class="back"><a href="../index.html">&larr; Wealth Sense home</a></p>
+<header>
+  <h1>50/30/20 Budget Planner</h1>
+  <p>Split your take-home pay into Needs, Wants, and Savings — and see exactly where every dollar goes.</p>
+</header>
+
+<p class="privacy"><strong>Private by design:</strong> everything is calculated right here in your browser. Your numbers are never sent anywhere, no account, no sign-up.</p>
+
+<div class="card">
+  <div class="salary-row">
+    <div class="field">
+      <label for="salary">Monthly take-home pay (after tax)</label>
+      <input type="number" id="salary" min="0" max="1000000" step="1" value="4000">
+    </div>
+  </div>
+  <div class="pct-row">
+    <div class="field">
+      <label for="pct-needs">Needs %</label>
+      <input type="number" id="pct-needs" min="0" max="100" step="1" value="50">
+    </div>
+    <div class="field">
+      <label for="pct-wants">Wants %</label>
+      <input type="number" id="pct-wants" min="0" max="100" step="1" value="30">
+    </div>
+    <div class="field">
+      <label for="pct-savings">Savings %</label>
+      <input type="number" id="pct-savings" min="0" max="100" step="1" value="20">
+    </div>
+  </div>
+  <div class="warning" id="pct-warning" role="alert">Your percentages add up to <b id="pct-sum">100</b>%, not 100%. Adjust them so they total 100% — the 50/30/20 rule only works when the whole paycheck is accounted for.</div>
+
+  <div class="bar" aria-hidden="true">
+    <div class="bar-needs" id="bar-needs" style="width:50%"></div>
+    <div class="bar-wants" id="bar-wants" style="width:30%"></div>
+    <div class="bar-savings" id="bar-savings" style="width:20%"></div>
+  </div>
+  <div class="bar-legend">
+    <span><b>Needs</b> <span id="legend-needs">$2,000</span></span>
+    <span><b>Wants</b> <span id="legend-wants">$1,200</span></span>
+    <span><b>Savings</b> <span id="legend-savings">$800</span></span>
+  </div>
+</div>
+
+<div id="buckets"></div>
+
+<div class="summary" id="summary">
+  <div>Total planned spending: <b id="total-allocated">$4,000</b> of <b id="total-salary">$4,000</b></div>
+  <div class="big">Money left over: <span id="leftover" class="leftover-ok">$0</span></div>
+  <div id="leftover-note" style="font-size:15px;color:#555">Every dollar has a job. Nice work.</div>
+</div>
+
+<div class="actions">
+  <button id="copy-plan" type="button">Copy my plan</button>
+  <button id="print-plan" type="button" class="secondary">Print</button>
+  <button id="reset-plan" type="button" class="secondary">Reset to defaults</button>
+  <span class="copied" id="copied-msg" aria-live="polite"></span>
+</div>
+
+<div class="tips">
+  <h2 style="margin-top:0">Living paycheck to paycheck? Start here.</h2>
+  <ul>
+    <li><strong>Pay yourself first.</strong> Move the Savings amount to a separate account on payday, before you can spend it. Even $50 counts.</li>
+    <li><strong>Needs over 50%?</strong> That is normal when rent is high. Trim one Want (one subscription, one takeout night) and move it to Savings — small moves add up.</li>
+    <li><strong>Build a $1,000 cushion first.</strong> An emergency fund turns a flat tire from a crisis into an inconvenience.</li>
+    <li><strong>Minimum debt payments belong in Needs.</strong> Anything above the minimum is Savings — it is you buying your future freedom.</li>
+    <li><strong>Review monthly, not daily.</strong> One 15-minute check at the start of the month beats daily worrying.</li>
+  </ul>
+  <p>Want the full walkthrough? Read <a href="../post-01.html">How to Start a Budget When You Live Paycheck to Paycheck</a> and <a href="../post-02.html">The 50/30/20 Rule Explained With Real Numbers</a>.</p>
+</div>
+
+<footer>
+  <p>Wealth Sense — simple, practical money tips. This planner is educational, not financial advice. Your numbers stay on this page.</p>
+  <p><a href="../index.html">&larr; Back to all posts</a></p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var MAX_SALARY = 1000000;
+
+  // Default categories, sized for a $4,000 take-home pay.
+  var DEFAULTS = {
+    needs: [
+      {name:"Rent / mortgage", amount:1200},
+      {name:"Utilities", amount:150},
+      {name:"Groceries", amount:350},
+      {name:"Transport", amount:150},
+      {name:"Insurance", amount:100},
+      {name:"Min. debt payments", amount:50}
+    ],
+    wants: [
+      {name:"Dining out", amount:350},
+      {name:"Entertainment", amount:200},
+      {name:"Subscriptions", amount:50},
+      {name:"Shopping", amount:600}
+    ],
+    savings: [
+      {name:"Emergency fund", amount:300},
+      {name:"Retirement", amount:300},
+      {name:"Extra debt payoff", amount:200}
+    ]
+  };
+  var LABELS = {needs:"Needs", wants:"Wants", savings:"Savings & debt payoff"};
+  var SUBS = {
+    needs:"The must-haves: housing, food, transport, insurance, minimum payments.",
+    wants:"The fun stuff: eating out, entertainment, subscriptions, shopping.",
+    savings:"Your future self: emergency fund, retirement, extra debt payoff."
+  };
+
+  var state = {
+    salary: 4000,
+    pcts: {needs:50, wants:30, savings:20},
+    cats: JSON.parse(JSON.stringify(DEFAULTS))
+  };
+
+  function money(n){
+    n = Math.round(n);
+    return (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US");
+  }
+  function clampNum(v, min, max, fallback){
+    v = parseFloat(v);
+    if (isNaN(v)) return fallback;
+    if (v < min) return min;
+    if (v > max) return max;
+    return v;
+  }
+
+  function bucketBudget(key){
+    return state.salary * state.pcts[key] / 100;
+  }
+  function bucketAllocated(key){
+    return state.cats[key].reduce(function(s,c){ return s + c.amount; }, 0);
+  }
+  function totalAllocated(){
+    return bucketAllocated("needs") + bucketAllocated("wants") + bucketAllocated("savings");
+  }
+
+  function render(){
+    // Percentages + warning
+    var sum = state.pcts.needs + state.pcts.wants + state.pcts.savings;
+    $("pct-sum").textContent = sum;
+    $("pct-warning").classList.toggle("show", sum !== 100);
+    // Bar (normalised so it always renders even if the sum is off)
+    var norm = sum > 0 ? sum : 1;
+    $("bar-needs").style.width = (state.pcts.needs / norm * 100) + "%";
+    $("bar-wants").style.width = (state.pcts.wants / norm * 100) + "%";
+    $("bar-savings").style.width = (state.pcts.savings / norm * 100) + "%";
+    $("legend-needs").textContent = money(bucketBudget("needs"));
+    $("legend-wants").textContent = money(bucketBudget("wants"));
+    $("legend-savings").textContent = money(bucketBudget("savings"));
+
+    // Buckets
+    var wrap = $("buckets");
+    wrap.innerHTML = "";
+    ["needs","wants","savings"].forEach(function(key){
+      var budget = bucketBudget(key);
+      var allocated = bucketAllocated(key);
+      var diff = budget - allocated;
+      var box = document.createElement("div");
+      box.className = "bucket";
+      box.setAttribute("data-bucket", key);
+      var h = '<h3>' + LABELS[key] + ' — <span class="bucket-budget">' + money(budget) + '</span> <span style="font-weight:normal;color:#555">(' + state.pcts[key] + '%)</span></h3>'
+        + '<p class="sub">' + SUBS[key] + '</p>';
+      state.cats[key].forEach(function(cat, i){
+        h += '<div class="cat-row" data-cat="' + i + '">'
+          + '<input type="text" class="cat-name" value="' + cat.name.replace(/"/g,"&quot;") + '" aria-label="Category name" data-bucket="' + key + '" data-idx="' + i + '">'
+          + '<input type="number" class="cat-amount" min="0" max="1000000" step="1" value="' + Math.round(cat.amount) + '" aria-label="Amount for ' + cat.name.replace(/"/g,"") + '" data-bucket="' + key + '" data-idx="' + i + '">'
+          + '<button type="button" class="small secondary remove-cat" data-bucket="' + key + '" data-idx="' + i + '" aria-label="Remove category">✕</button>'
+          + '</div>';
+      });
+      var diffText = diff >= 0
+        ? '<span class="under">' + money(diff) + ' under budget</span>'
+        : '<span class="over">' + money(-diff) + ' over budget</span>';
+      h += '<div class="bucket-total"><span>Planned: <b class="bucket-allocated">' + money(allocated) + '</b> of <b>' + money(budget) + '</b></span><span>' + diffText + '</span></div>'
+        + '<button type="button" class="small secondary add-btn add-cat" data-bucket="' + key + '">+ Add a category</button>';
+      box.innerHTML = h;
+      wrap.appendChild(box);
+    });
+
+    // Summary
+    var total = totalAllocated();
+    var left = state.salary - total;
+    $("total-allocated").textContent = money(total);
+    $("total-salary").textContent = money(state.salary);
+    var leftEl = $("leftover");
+    leftEl.textContent = money(left);
+    leftEl.className = left >= 0 ? "leftover-ok" : "leftover-neg";
+    $("leftover-note").textContent = left > 0
+      ? "You have " + money(left) + " unassigned — give it a job: savings, extra debt payoff, or a want you actually enjoy."
+      : left === 0
+      ? "Every dollar has a job. Nice work."
+      : "You planned " + money(-left) + " more than you earn. Trim a Want or lower a category to balance the plan.";
+  }
+
+  // Last non-zero salary, used as the scaling base so a $0 salary
+  // never wipes the categories (and raising the salary again
+  // restores them proportionally instead of leaving them at $0).
+  var lastSalary = 4000;
+
+  function scaleCategories(oldSalary, newSalary){
+    if (newSalary === oldSalary) return;
+    if (newSalary <= 0) return; // keep amounts; never zero them out
+    var base = oldSalary > 0 ? oldSalary : lastSalary;
+    var f = newSalary / base;
+    ["needs","wants","savings"].forEach(function(key){
+      var cats = state.cats[key];
+      if (!cats.length) return;
+      var before = cats.reduce(function(s,c){ return s + c.amount; }, 0);
+      var scaled = cats.map(function(c){ return c.amount * f; });
+      var rounded = scaled.map(function(v){ return Math.max(0, Math.round(v)); });
+      // Largest-remainder fix: keep the bucket total exact despite rounding,
+      // by putting the residual on the category with the biggest rounding error.
+      var target = Math.round(before * f);
+      var diff = target - rounded.reduce(function(s,v){ return s + v; }, 0);
+      if (diff !== 0){
+        var best = 0, bestErr = -1;
+        scaled.forEach(function(v,i){
+          var err = Math.abs(v - rounded[i]);
+          if (err > bestErr){ bestErr = err; best = i; }
+        });
+        rounded[best] = Math.max(0, rounded[best] + diff);
+      }
+      cats.forEach(function(c,i){ c.amount = rounded[i]; });
+    });
+    lastSalary = newSalary;
+  }
+
+  function resetAll(){
+    state.salary = 4000;
+    lastSalary = 4000;
+    state.pcts = {needs:50, wants:30, savings:20};
+    state.cats = JSON.parse(JSON.stringify(DEFAULTS));
+    $("salary").value = 4000;
+    $("pct-needs").value = 50;
+    $("pct-wants").value = 30;
+    $("pct-savings").value = 20;
+    $("copied-msg").textContent = "";
+    render();
+  }
+
+  function planText(){
+    var lines = [];
+    lines.push("My 50/30/20 Budget Plan — Wealth Sense");
+    lines.push("Monthly take-home pay: " + money(state.salary));
+    lines.push("Split: Needs " + state.pcts.needs + "% / Wants " + state.pcts.wants + "% / Savings " + state.pcts.savings + "%");
+    lines.push("");
+    ["needs","wants","savings"].forEach(function(key){
+      lines.push(LABELS[key] + " (" + money(bucketBudget(key)) + "):");
+      state.cats[key].forEach(function(c){ lines.push("  - " + c.name + ": " + money(c.amount)); });
+      lines.push("  Planned: " + money(bucketAllocated(key)));
+      lines.push("");
+    });
+    lines.push("Money left over: " + money(state.salary - totalAllocated()));
+    lines.push("Made with Wealth Sense — https://manoj8875.github.io/dollar-sense/tools/budget-planner.html");
+    return lines.join("\n");
+  }
+
+  // Events (delegated where the DOM is re-rendered)
+  $("salary").addEventListener("input", function(){
+    var v = clampNum(this.value, 0, MAX_SALARY, state.salary);
+    var old = state.salary;
+    state.salary = v;
+    scaleCategories(old, v);
+    render();
+  });
+  $("salary").addEventListener("change", function(){ this.value = state.salary; });
+
+  [["pct-needs","needs"],["pct-wants","wants"],["pct-savings","savings"]].forEach(function(pair){
+    $(pair[0]).addEventListener("input", function(){
+      state.pcts[pair[1]] = clampNum(this.value, 0, 100, state.pcts[pair[1]]);
+      render();
+    });
+    $(pair[0]).addEventListener("change", function(){ this.value = state.pcts[pair[1]]; });
+  });
+
+  $("buckets").addEventListener("input", function(e){
+    var t = e.target;
+    var key = t.getAttribute("data-bucket");
+    var idx = parseInt(t.getAttribute("data-idx"), 10);
+    if (!key || isNaN(idx) || !state.cats[key][idx]) return;
+    if (t.classList.contains("cat-amount")){
+      state.cats[key][idx].amount = clampNum(t.value, 0, MAX_SALARY, state.cats[key][idx].amount);
+      render();
+    } else if (t.classList.contains("cat-name")){
+      state.cats[key][idx].name = t.value;
+    }
+  });
+  // Keep typed names while re-rendering only on amount changes: re-focus is handled by not re-rendering on name input.
+  $("buckets").addEventListener("click", function(e){
+    var t = e.target;
+    var key = t.getAttribute("data-bucket");
+    var idx = parseInt(t.getAttribute("data-idx"), 10);
+    if (t.classList.contains("remove-cat")){
+      if (key && !isNaN(idx)) { state.cats[key].splice(idx, 1); render(); }
+    } else if (t.classList.contains("add-cat")){
+      if (key) { state.cats[key].push({name:"New category", amount:0}); render(); }
+    }
+  });
+
+  $("copy-plan").addEventListener("click", function(){
+    var text = planText();
+    function done(){ $("copied-msg").textContent = "Copied! Paste it anywhere."; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+  }
+  $("print-plan").addEventListener("click", function(){ window.print(); });
+  $("reset-plan").addEventListener("click", resetAll);
+
+  render();
+})();
+</script>
+</body>
+</html>
